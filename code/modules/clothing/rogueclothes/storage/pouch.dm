@@ -19,14 +19,15 @@
 	grid_height = 64
 	grid_width = 32
 	component_type = /datum/component/storage/concrete/roguetown/coin_pouch
+	detail_tag = "_e"
 
 /obj/item/storage/belt/rogue/pouch/update_icon_state()
 	if(length(contents))
-		icon_state = "pouch"
-		item_state = "pouch"
+		icon_state = "[icon_state]"
+		item_state = "[item_state]"
 	else
-		icon_state = "pouch_e"
-		item_state = "pouch_e"
+		icon_state = "[icon_state][detail_tag]"
+		item_state = "[item_state][detail_tag]"
 
 /obj/item/storage/belt/rogue/pouch/afterattack(atom/target, mob/user, proximity_flag, click_parameters)
 	. = ..()
