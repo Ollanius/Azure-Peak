@@ -13,7 +13,6 @@
 	return (max(0, newtime) + ARCHER_NPC_MIN_AIM_TIME + ARCHER_NPC_NOCK_TIME) * ARCHER_NPC_ROF_PENALTY
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-	has_item_quality = TRUE
 	name = "crossbow"
 	desc = "A deadly weapon that shoots a bolt with terrific power. Unlike the common bow, \
 	it uses a sophisticated mechanism to renock - and retain - its half-length bolts; a \
@@ -58,6 +57,7 @@
 	damfactor = 1.2
 	accfactor = 1.1
 	steady_aim = TRUE
+	has_item_quality = TRUE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_mechanics_examine(mob/user)
 	. = ..()
