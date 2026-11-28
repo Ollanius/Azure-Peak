@@ -1,11 +1,11 @@
 //Base hammer type. (Wood / Iron / Steel)
 /obj/item/rogueweapon/hammer
-	force = 21
-	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash)
 	name = "hammer"
 	desc = "If you see this - scream, cry, piss, run, shit yourself, then report it to a dev. Shouldn't be here."
 	icon_state = "hammer"
 	icon = 'icons/roguetown/weapons/tools.dmi'
+	force = 21
+	possible_item_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash)
 	sharpness = IS_BLUNT
 	//dropshrink = 0.8
 	wlength = WLENGTH_SHORT
@@ -490,12 +490,12 @@
 	force = 28
 
 /obj/item/rogueweapon/tongs
-	force = 10
-	possible_item_intents = list(/datum/intent/mace/strike)
 	name = "tongs"
 	desc = "A pair of iron tongs that'll hold onto Psydonia's hottest metal, betwixt a hammering and an anvil's song to forge masterworks of craft."
 	icon_state = "tongs"
 	icon = 'icons/roguetown/weapons/tools.dmi'
+	force = 10
+	possible_item_intents = list(/datum/intent/mace/strike)
 	sharpness = IS_BLUNT
 	//dropshrink = 0.8
 	wlength = WLENGTH_SHORT
