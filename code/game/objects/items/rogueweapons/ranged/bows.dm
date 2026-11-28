@@ -1,90 +1,5 @@
-//intent datums ฅ^•ﻌ•^ฅ
-
-/proc/bow_draw_sound(chargetime)
-	switch(chargetime)
-		if(0 to 10)
-			return 'sound/combat/Ranged/bow-draw-01-8ds.ogg'
-		if(10 to 14)
-			return 'sound/combat/Ranged/bow-draw-01-12ds.ogg'
-		if(14 to 19)
-			return 'sound/combat/Ranged/bow-draw-01.ogg'
-		else
-			return 'sound/combat/Ranged/bow-draw-01-22ds.ogg'
-
-/datum/intent/shoot/bow
-	chargetime = 1 //used for edge cases only, the bow's get_draw_time() handles the actual number
-	chargedrain = BOW_CHARGEDRAIN
-	charging_slowdown = 3
-
-/datum/intent/shoot/bow/can_charge(atom/clicked_object)
-	if(mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item())
-		to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
-		return FALSE
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-	if(needs_loaded_launcher && !launcher_is_loaded())
-		to_chat(mastermob, span_warning("I have nothing nocked!"))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/shoot/bow/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] draws [masteritem]!"))
-	playsound(mastermob, bow_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
-
-/datum/intent/shoot/bow/get_chargetime() //draw speed lives on the bow itself so players and NPCs share one curve. damage is handled below in /obj/item/gun/ballistic/revolver/grenadelauncher/bow/process_fire
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/bow = masteritem
-		if(istype(bow))
-			var/newtime = bow.get_draw_time(mastermob, FALSE)
-			if(newtime)
-				return newtime
-	return chargetime //if a bow somehow gets drawn by something that doesn't fulfill the above we can use the intent value
-
-/datum/intent/arc/bow
-	chargetime = 1
-	chargedrain = BOW_CHARGEDRAIN
-	charging_slowdown = 3
-
-/datum/intent/arc/bow/can_charge(atom/clicked_object)
-	if(mastermob?.get_num_arms(FALSE) < 2 || mastermob.get_inactive_held_item())
-		to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
-		return FALSE
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-	if(needs_loaded_launcher && !launcher_is_loaded())
-		to_chat(mastermob, span_warning("I have nothing nocked!"))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/arc/bow/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] draws [masteritem] in an arc!"))
-	playsound(mastermob, bow_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
-
-/datum/intent/arc/bow/get_chargetime() //same curve as above, but slower and with a higher floor
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/bow/bow = masteritem
-		if(istype(bow))
-			var/newtime = bow.get_draw_time(mastermob, TRUE)
-			if(newtime)
-				return newtime
-	return chargetime
-
 //bow objs ฅ^•ﻌ•^ฅ
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-	has_item_quality = TRUE
 	name = "oak hunting bow"
 	desc = "A typical hunting bow used by peasants, hunters and levies in absence of more powerful warbows, \
 	it is too weak to pose real threat to armour but in skilled hands a deadly tool all the same."
@@ -122,6 +37,13 @@
 	early_release_acc_penalty = BOW_EARLY_RELEASE_ACC_PENALTY
 	early_release_embed_mult = BOW_EARLY_RELEASE_EMBED_MULT
 	steady_aim = TRUE
+	has_item_quality = TRUE
+
+/obj/item/ammo_box/magazine/internal/shot/bow
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow
+	caliber = "arrow"
+	max_ammo = 1
+	start_empty = TRUE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/can_quick_load(mob/user)
 	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
@@ -262,12 +184,6 @@
 		return
 	var/mob/M = loc
 	M.update_inv_hands()
-
-/obj/item/ammo_box/magazine/internal/shot/bow
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow
-	caliber = "arrow"
-	max_ammo = 1
-	start_empty = TRUE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
 	name = "recurve bow"
@@ -488,14 +404,6 @@
 	draw_base = SHORTBOW_DRAW_BASE
 	draw_floor = SHORTBOW_DRAW_FLOOR
 
-/datum/intent/shoot/bow/short
-	chargedrain = SHORTBOW_CHARGEDRAIN
-	charging_slowdown = 2.5
-
-/datum/intent/arc/bow/short
-	chargedrain = SHORTBOW_CHARGEDRAIN
-	charging_slowdown = 2.5
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint
 	name = "painted bow"
 	desc = "A strange painted bow, seems volatile, like it could dust apart into nothing but liquid."
@@ -505,6 +413,11 @@
 	spill_ammo_on_drop = FALSE
 	var/dust_timer_id
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/bow/paint
+
+/obj/item/ammo_box/magazine/internal/shot/bow/paint
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/paint
+	start_empty = FALSE // Spawns preloaded with the arrow
+	max_ammo = 1
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/Initialize(mapload)
 	. = ..()
@@ -555,11 +468,6 @@
 		if(T)
 			T.visible_message(span_danger("\The [src] turns to paint dust from the shot's force!"))
 		qdel(src)
-
-/obj/item/ammo_box/magazine/internal/shot/bow/paint
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/paint
-	start_empty = FALSE // Spawns preloaded with the arrow
-	max_ammo = 1
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short/paint/attack_hand(mob/user)
 	if(loc == user && user.is_holding(src))

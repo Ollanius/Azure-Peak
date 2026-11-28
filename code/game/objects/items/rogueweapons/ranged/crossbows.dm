@@ -1,17 +1,3 @@
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_draw_time(mob/living/user, arcing = FALSE)
-	. = ..()
-	if(!. || !onehanded)
-		return
-	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
-		. *= arcing ? onehanded_arc_draw_mult : onehanded_draw_mult
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_npc_chargetime(mob/living/user)
-	var/newtime = max(20, reloadtime - user.STASTR - (user.get_skill_level(ranged_skill) * 2))
-	if(chambered)
-		newtime *= chambered.charge_time_mult
-	return (max(0, newtime) + ARCHER_NPC_MIN_AIM_TIME + ARCHER_NPC_NOCK_TIME) * ARCHER_NPC_ROF_PENALTY
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	name = "crossbow"
 	desc = "A deadly weapon that shoots a bolt with terrific power. Unlike the common bow, \
@@ -59,6 +45,12 @@
 	steady_aim = TRUE
 	has_item_quality = TRUE
 
+/obj/item/ammo_box/magazine/internal/shot/xbow
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt
+	caliber = "regbolt"
+	max_ammo = 1
+	start_empty = TRUE
+
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Crossbows deal a static amount of damage regardless of character stats.")
@@ -89,65 +81,6 @@
 				return list("shrink" = 0.5,"sx" = -4,"sy" = -6,"nx" = 9,"ny" = -6,"wx" = -6,"wy" = -4,"ex" = 4,"ey" = -6,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 90,"wturn" = 93,"eturn" = -12,"nflip" = 0,"sflip" = 1,"wflip" = 0,"eflip" = 0)
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-
-/datum/intent/shoot/crossbow
-	chargedrain = 0 //no drain to aim a crossbow
-	hold_grace = 0
-	hold_ramp = 0
-
-/datum/intent/shoot/crossbow/slurbow
-	chargedrain = 0 //no drain to aim a crossbow
-
-/datum/intent/shoot/crossbow/can_charge(atom/clicked_object)
-	if(mastermob && masteritem)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
-		if(mastermob.get_num_arms(FALSE) < 2 && !c_bow.onehanded || mastermob.get_inactive_held_item() && !c_bow.onehanded)
-			to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
-			return FALSE
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/shoot/crossbow/get_chargetime()
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
-		if(istype(c_bow))
-			var/newtime = c_bow.get_draw_time(mastermob, FALSE)
-			if(newtime)
-				return newtime
-	return chargetime
-
-/datum/intent/arc/crossbow
-	chargetime = 1
-	chargedrain = 0 //no drain to aim a crossbow
-	hold_grace = 0
-	hold_ramp = 0
-
-/datum/intent/arc/crossbow/slurbow
-	chargetime = 1
-	chargedrain = 0
-
-/datum/intent/arc/crossbow/can_charge(atom/clicked_object)
-	if(mastermob && masteritem)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
-		if(mastermob.get_num_arms(FALSE) < 2 && !c_bow.onehanded || mastermob.get_inactive_held_item() && !c_bow.onehanded)
-			to_chat(mastermob, span_warning("I need a free hand to draw [masteritem]!"))
-			return FALSE
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/arc/crossbow/get_chargetime()
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/c_bow = masteritem
-		if(istype(c_bow))
-			var/newtime = c_bow.get_draw_time(mastermob, TRUE)
-			if(newtime)
-				return newtime
-	return chargetime
-
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/shoot_with_empty_chamber()
 	if(cocked)
@@ -199,7 +132,6 @@
 			..()
 		else
 			to_chat(user, span_warning("I need to cock the bow first."))
-
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/process_fire(
 	atom/target,
@@ -255,7 +187,6 @@
 	alt_cbow.process_fire(target, user, FALSE)
 	alt_cbow.accfactor = initial(alt_cbow.accfactor)
 
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/update_icon()
 	. = ..()
 	cut_overlays()
@@ -272,11 +203,18 @@
 	var/mob/M = loc
 	M.update_inv_hands()
 
-/obj/item/ammo_box/magazine/internal/shot/xbow
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt
-	caliber = "regbolt"
-	max_ammo = 1
-	start_empty = TRUE
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_draw_time(mob/living/user, arcing = FALSE)
+	. = ..()
+	if(!. || !onehanded)
+		return
+	if(user.get_num_arms(FALSE) < 2 || user.get_inactive_held_item())
+		. *= arcing ? onehanded_arc_draw_mult : onehanded_draw_mult
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/get_npc_chargetime(mob/living/user)
+	var/newtime = max(20, reloadtime - user.STASTR - (user.get_skill_level(ranged_skill) * 2))
+	if(chambered)
+		newtime *= chambered.charge_time_mult
+	return (max(0, newtime) + ARCHER_NPC_MIN_AIM_TIME + ARCHER_NPC_NOCK_TIME) * ARCHER_NPC_ROF_PENALTY
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron
 	name = "munition crossbow"
@@ -298,21 +236,7 @@
 	item_state = "ancientcrossbow"
 	max_integrity = 80
 
-/datum/intent/buttstroke
-	name = "buttstroke"
-	blade_class = BCLASS_BLUNT
-	attack_verb = list("strikes", "buttstrokes")
-	hitsound = list('sound/combat/hits/blunt/woodblunt (1).ogg', 'sound/combat/hits/blunt/woodblunt (2).ogg')
-	chargetime = 0
-	penfactor = PEN_NONE
-	damfactor = 1.1 //Translates into 11 DMG for a Slurbow, 16.5 DMG for a Crossbow, and 23 DMG for a Siegebow.
-	swingdelay = 0
-	icon_state = "instrike"
-	item_d_type = "blunt"
-	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR - 0.5 //Reduces integrity damage modifier to +10%.
-
-//
-
+// Slurbows & Stakers. Smaller, shorter, with a little bite.
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
 	name = "slurbow"
 	desc = "A lighter weight crossbow with a distinct barrel shroud holding the bolt in place. While its reduced draw-weight \
@@ -344,6 +268,45 @@
 	max_ammo = 1
 	start_empty = TRUE
 
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker
+	name = "staker"
+	desc = "An unorthodoxic relative to the Otavan slurbow, rarely seen beyond the grasp of those who've dedicated their lyves to smiting \
+	evyl. Unlike a traditional crossbow, the staker - as the name'd imply - exclusively fires blessed stakes, capable of piercing even the \
+	toughest nitecreecher-hides from afar. </br>Purported to've originally been crafted by one of Grenzelhoft's finest monster hunters."
+	icon_state = "lesserstaker0"
+	item_state = "lesserstaker"
+	possible_item_intents = list(/datum/intent/shoot/crossbow/slurbow, /datum/intent/arc/crossbow/slurbow, /datum/intent/buttstroke)
+	mag_type = /obj/item/ammo_box/magazine/internal/shot/staker
+	draw_base = SLURBOW_DRAW_BASE
+	draw_floor = SLURBOW_DRAW_FLOOR
+	draw_per_skill = SLURBOW_DRAW_PER_SKILL
+	arc_draw_floor_extra = SLURBOW_ARC_DRAW_FLOOR_EXTRA
+	damfactor = 1 //No damage malus, as it uses proprietary ammunition.
+	accfactor = 1.3
+	reloadtime = 20
+	force = 15
+	hasloadedsprite = FALSE
+	movingreload = TRUE
+	onehanded = TRUE
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_HIP
+	w_class = WEIGHT_CLASS_SMALL
+	wdefense = 2
+	max_integrity = 100
+	smeltresult = /obj/item/ingot/silver
+	smelt_bar_num = 1
+
+/obj/item/ammo_box/magazine/internal/shot/staker
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/stake
+	caliber = "stake"
+	max_ammo = 1
+	start_empty = TRUE
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("Unlike traditional crossbows, the staker can only load-and-launch shotstakes; a unique munition type.")
+	. += span_info("Regular stakes, silver stakes and sharpened stakes - when brought before a campfire, brazier, or hearth - can be crafted into shotstakes.")
+
+// Siegebows. Because shoulder-fired ballistas never go out of style.
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy
 	name = "siegebow"
 	desc = "A heavier weight crossbow - the basis of a mounted ballista, made fit for handheld usage. Integrated just \
@@ -376,42 +339,6 @@
 	max_ammo = 1
 	start_empty = TRUE
 
-/datum/intent/shoot/crossbow/heavy
-	chargetime = 1
-	chargedrain = 1 //Takes 50% longer to properly aim and fire. Imparts a stamina drain and audio cue, too.
-	charging_slowdown = 2 //Slows down movement, on par with a dedicated longbow. You can probably guess why.
-
-/datum/intent/arc/crossbow/heavy
-	chargetime = 1.5
-	chargedrain = 1 //Ditto.
-	charging_slowdown = 2.5 //Little more than before, with the assumption that you're taking your time for a more precise shot.
-
-/datum/intent/shoot/crossbow/heavy/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] readies [masteritem]!"))
-	playsound(mastermob, pick('sound/combat/Ranged/crossbow_medium_reload-02.ogg'), 100, FALSE)
-
-/datum/intent/arc/crossbow/heavy/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] readies [masteritem] for a precise shot!"))
-	playsound(mastermob, pick('sound/combat/Ranged/crossbow_medium_reload-02.ogg'), 100, FALSE)
-
-/datum/intent/buttstroke/heavy
-	name = "heavy buttstroke"
-	damfactor = 1.15
-	swingdelay = 6
-	icon_state = "instrike"
-	item_d_type = "blunt"
-	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR - 0.45 //Reduces integrity damage modifier to +15%.
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/paalloy
 	name = "ancient siegebow"
 	desc = "A heavier weight crossbow from another tyme - the basis of a mounted ballista, made fit for handheld \
@@ -434,45 +361,3 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/heavy/relic/marque
 	name = "\"Epistle\""
 	desc = "'I cannot explain what happened in those halls, your eminence..' </br>'..I can only have faith that I did the right thing.'"
-
-//
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker
-	name = "staker"
-	desc = "An unorthodoxic relative to the Otavan slurbow, rarely seen beyond the grasp of those who've dedicated their lyves to smiting \
-	evyl. Unlike a traditional crossbow, the staker - as the name'd imply - exclusively fires blessed stakes, capable of piercing even the \
-	toughest nitecreecher-hides from afar. </br>Purported to've originally been crafted by one of Grenzelhoft's finest monster hunters."
-	icon_state = "lesserstaker0"
-	item_state = "lesserstaker"
-	possible_item_intents = list(/datum/intent/shoot/crossbow/slurbow, /datum/intent/arc/crossbow/slurbow, /datum/intent/buttstroke)
-	mag_type = /obj/item/ammo_box/magazine/internal/shot/staker
-	draw_base = SLURBOW_DRAW_BASE
-	draw_floor = SLURBOW_DRAW_FLOOR
-	draw_per_skill = SLURBOW_DRAW_PER_SKILL
-	arc_draw_floor_extra = SLURBOW_ARC_DRAW_FLOOR_EXTRA
-	damfactor = 1 //No damage malus, as it uses proprietary ammunition.
-	accfactor = 1.3
-	reloadtime = 20
-	force = 15
-	hasloadedsprite = FALSE
-	movingreload = TRUE
-	onehanded = TRUE
-	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_HIP
-	w_class = WEIGHT_CLASS_SMALL
-	wdefense = 2
-	max_integrity = 100
-	smeltresult = /obj/item/ingot/silver
-	smelt_bar_num = 1
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/staker/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Unlike traditional crossbows, the staker can only load-and-launch shotstakes; a unique munition type.")
-	. += span_info("Regular stakes, silver stakes and sharpened stakes - when brought before a campfire, brazier, or hearth - can be crafted into shotstakes.")
-
-/obj/item/ammo_box/magazine/internal/shot/staker
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/stake
-	caliber = "stake"
-	max_ammo = 1
-	start_empty = TRUE
-
-//

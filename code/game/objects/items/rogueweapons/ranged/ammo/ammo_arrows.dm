@@ -5,6 +5,7 @@
 #define MIN_SPLINTER_RANGE	1
 #define MAX_SPLINTER_RANGE	5
 
+// Arrows. Ammunition, specifically.
 /obj/item/ammo_casing/caseless/rogue/arrow
 	name = "arrow"
 	desc = "Some devices are so simple in their nature and austere in their scope \
@@ -19,6 +20,15 @@
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
 	max_integrity = 10
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
+
+/obj/item/ammo_casing/caseless/rogue/arrow/getonmobprop(tag)
+	. = ..()
+	if(tag)
+		switch(tag)
+			if("gen")
+				return list("shrink" = 0.5,"sx" = -10,"sy" = -7,"nx" = 13,"ny" = -7,"wx" = -8,"wy" = -7,"ex" = 5,"ey" = -7,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 90,"sturn" = -90,"wturn" = -80,"eturn" = 81,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
+			if("onbelt")
+				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/ammo_casing/caseless/rogue/arrow/blunt
 	name = "blunt arrow"
@@ -75,6 +85,105 @@
 	icon_state = "ancientarrow"
 	projectile_type = /obj/projectile/bullet/reusable/arrow/steel/paalloy
 
+/obj/item/ammo_casing/caseless/rogue/arrow/silver
+	name = "silver arrow"
+	icon_state = "silvarrow"
+	desc = "A masterworked arrow; boswellia wood, lovingly carved into a javelin \
+	that has been fitted with a spearhead of silver. It is expensive, yet unrivaled \
+	in power - pray that you have the will to see its aim unfettered-and-true."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE //Still technically usable by cursed individuals, if they load it quickly enough. Would this be the Zizoid equivalent of using depleted uranium rounds?
+
+/obj/item/ammo_casing/caseless/rogue/arrow/poison
+	name = "poisoned arrow"
+	desc = "Bundles of steam straightened dowels are notched at one end and fastened \
+	to razor heads on another. Furrels cut into the arrow-head with an intoxicating concoction. \
+	within."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/poison
+	icon_state = "ironarrow_poison"
+
+/obj/item/ammo_casing/caseless/rogue/arrow/stone/poison
+	name = "poisoned stone arrow"
+	desc = "A simple dowel sports lashed flint honed to a razor edge and knapped \
+	with furrels for carrying poison residue."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/poison/stone
+	icon_state = "arrow_poison"
+
+/obj/item/ammo_casing/caseless/rogue/arrow/elemental
+	name = "elemental arrow" // Created by coating iron broadheads with a runic tincture flask.
+	desc = "An iron broadhead arrow coated with an alchemical tincture." // Non-reusable (use /obj/projectile/bullet/arrow/, not /reusable/).
+	caliber = "arrow" // Reduced damage compared to iron broadhead, same weight, with on_hit rider effects.
+	antibeast_factor = ANTIBEAST_DEFAULT
+	ammo_weight = 1
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
+
+/obj/item/ammo_casing/caseless/rogue/arrow/elemental/fire
+	name = "fire arrow"
+	desc = "An iron broadhead drenched in a flammable tincture. It smolders faintly."
+	projectile_type = /obj/projectile/bullet/arrow/elemental/fire
+	icon_state = "arrow_pyro"
+
+/obj/item/ammo_casing/caseless/rogue/arrow/elemental/frost
+	name = "frost arrow"
+	desc = "An iron broadhead coated in a chilling solution. Rime clings to the shaft."
+	projectile_type = /obj/projectile/bullet/arrow/elemental/frost
+	icon_state = "arrow_frost"
+
+/obj/item/ammo_casing/caseless/rogue/arrow/elemental/thunder
+	name = "thunder arrow"
+	desc = "An iron broadhead laced with a crackling runic solution. The arrowhead thrums with violent energy. Briefly staggers the target on impact."
+	projectile_type = /obj/projectile/bullet/arrow/elemental/thunder
+	icon_state = "arrow_thunder"
+
+/obj/item/ammo_casing/caseless/rogue/arrow/elemental/kinetic
+	name = "kinetic arrow" // Deals 35 brute damage and knocks the target back.
+	desc = "An iron broadhead infused with a volatile kinetic solution. The air around it warps faintly."
+	projectile_type = /obj/projectile/bullet/arrow/elemental/kinetic
+	icon_state = "arrow_kinetic"
+
+/obj/item/ammo_casing/caseless/rogue/arrow/elemental/splinter
+	name = "splinter arrow"
+	desc = "An iron broadhead coated in a gold-tinted tincture that causes the head to fragment into shards on release. Its fletching has been removed to save on feather."
+	projectile_type = /obj/projectile/bullet/arrow/elemental/splinter
+	icon_state = "arrow_splinter"
+	pellets = 3
+	variance = 25
+
+/obj/item/ammo_casing/caseless/rogue/arrow/water
+	name = "water arrow"
+	desc = "An arrow with its tip containing a glass ampule filled with water. It will shatter on impact, useful for taking out pesky lights."
+	projectile_type = /obj/projectile/bullet/arrow/water
+	possible_item_intents = list(/datum/intent/mace/strike)
+	caliber = "arrow"
+	icon_state = "arrow_water"
+	force = 0
+
+/obj/item/ammo_casing/caseless/rogue/arrow/iron/paint
+	name = "dream shard"
+	icon_state = "paint_arrow"
+	desc = "A painted arrow, it almost doesn't seem real, if not for the fact it reflects with iridescent light."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/iron/paint/shard
+	item_flags = DROPDEL
+
+/obj/item/ammo_casing/caseless/rogue/arrow/iron/paint/coat
+	name = "shielding paint"
+	desc = "A glob of paint held together by an unseen force, it clings to flesh."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/iron/paint/coat
+
+/obj/item/ammo_casing/caseless/rogue/arrow/iron/paint/grasp
+	name = "abyssal tendril"
+	desc = "A grasping appendage from the depths, its form shimmers and wavers in the light."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/iron/paint/grasp
+
+/obj/item/ammo_casing/caseless/rogue/arrow/blacksteel
+	name = "blacksteel arrow"
+	icon_state = "blacksteelarrow"
+	desc = "A magnificent arrow of blacksteel. It shreds flesh, pierces armor, and \
+	always lands where one aims; perfect, yet marred by a prohibitively high cost."
+	projectile_type = /obj/projectile/bullet/reusable/arrow/blacksteel
+
+// Projectiles. These are what're spawned when you fire an Arrow.
 /obj/projectile/bullet/reusable/arrow
 	name = "arrow"
 	damage = 20
@@ -123,16 +232,13 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
 	damage = 30
 
-// Broadheads are high damage, low AP. Very high base damage - relies on breaking armor
-// Broadheads check against slash armor instead of piercing.
 /obj/projectile/bullet/reusable/arrow/iron
-	name = "broadhead arrow"
+	name = "broadhead arrow" // Broadheads are high damage, low AP. Very high base damage - relies on breaking armor
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron
-	damage = 35
+	damage = 35 // Broadheads check against slash armor instead of piercing.
 	armor_penetration = PEN_LIGHT
 	flag = "piercing"
 	embedchance = 30
-
 
 /obj/projectile/bullet/reusable/arrow/iron/aalloy
 	name = "decrepit broadhead arrow"
@@ -142,52 +248,29 @@
 	armor_penetration = PEN_LIGHT
 	flag = "piercing"
 
-// Bodkins should penetrate essentially any armour in the game with decent perception, as
-// recompense for their very low damage. Better for lower perception characters without
-// enough raw damage to consistently penetrate armour.
 /obj/projectile/bullet/reusable/arrow/steel
-	name = "bodkin arrow"
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/steel
-	damage = 25
+	name = "bodkin arrow" // Bodkins should penetrate essentially any armour in the game with decent perception, as
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/steel // recompense for their very low damage. Better for lower perception characters without
+	damage = 25 // enough raw damage to consistently penetrate armour.
 	armor_penetration = PEN_HEAVY
 	embedchance = 80 // Easy embeds!
 
-// Significantly worse armour-piercing, slightly more damage. Should still penetrate most things.
-// Note that it's pretty likely the skeleton using these has a longbow, which penetrates more stuff.
 /obj/projectile/bullet/reusable/arrow/steel/paalloy
-	name = "ancient bodkin arrow"
+	name = "ancient bodkin arrow" // Significantly worse armour-piercing, slightly more damage. Should still penetrate most things.
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/steel/paalloy
 	icon_state = "ancientarrow_proj"
-	damage = 30
+	damage = 30 // Note that it's pretty likely the skeleton using these has a longbow, which penetrates more stuff.
 	armor_penetration = PEN_HEAVY
 	embedchance = 60
 
-// Non-existent AP, but strong damage, a high embed chance, and very fast projectiles.
-// Will have to see how this one plays out - may be a utility pick for chasedowns?
 /obj/projectile/bullet/reusable/arrow/bronze
-	name = "bronze flight arrow"
+	name = "bronze flight arrow" // Non-existent AP, but strong damage, a high embed chance, and very fast projectiles.
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/bronze
 	icon_state = "bronzearrow_proj"
-	damage = 50
+	damage = 50 // Will have to see how this one plays out - may be a utility pick for chasedowns?
 	armor_penetration = PEN_NONE
 	embedchance = 70
 	speed = 0.15 // Faster!
-
-// POISON AMMO
-/obj/item/ammo_casing/caseless/rogue/arrow/poison
-	name = "poisoned arrow"
-	desc = "Bundles of steam straightened dowels are notched at one end and fastened \
-	to razor heads on another. Furrels cut into the arrow-head with an intoxicating concoction. \
-	within."
-	projectile_type = /obj/projectile/bullet/reusable/arrow/poison
-	icon_state = "ironarrow_poison"
-
-/obj/item/ammo_casing/caseless/rogue/arrow/stone/poison
-	name = "poisoned stone arrow"
-	desc = "A simple dowel sports lashed flint honed to a razor edge and knapped \
-	with furrels for carrying poison residue."
-	projectile_type = /obj/projectile/bullet/reusable/arrow/poison/stone
-	icon_state = "arrow_poison"
 
 /obj/projectile/bullet/reusable/arrow/poison
 	name = "poison iron arrow"
@@ -203,17 +286,6 @@
 	name = "poison stone arrow"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
 
-//SILVER AMMO
-/obj/item/ammo_casing/caseless/rogue/arrow/silver
-	name = "silver arrow"
-	icon_state = "silvarrow"
-	desc = "A masterworked arrow; boswellia wood, lovingly carved into a javelin \
-	that has been fitted with a spearhead of silver. It is expensive, yet unrivaled \
-	in power - pray that you have the will to see its aim unfettered-and-true."
-	projectile_type = /obj/projectile/bullet/reusable/arrow/silver
-	is_silver = TRUE
-	is_lesser_silver = TRUE //Still technically usable by cursed individuals, if they load it quickly enough. Would this be the Zizoid equivalent of using depleted uranium rounds?
-
 /obj/projectile/bullet/reusable/arrow/silver
 	name = "silver arrow"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/silver
@@ -221,30 +293,6 @@
 	armor_penetration = PEN_HEAVY
 	embedchance = 100
 	is_silver_proj = TRUE
-
-/obj/item/ammo_casing/caseless/rogue/arrow/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.5,"sx" = -10,"sy" = -7,"nx" = 13,"ny" = -7,"wx" = -8,"wy" = -7,"ex" = 5,"ey" = -7,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 90,"sturn" = -90,"wturn" = -80,"eturn" = 81,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
-			if("onbelt")
-				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-
-
-/*
- * ELEMENTAL ARROWS - Created by coating iron broadheads with a runic tincture flask.
- * Non-reusable (use /obj/projectile/bullet/arrow/, not /reusable/).
- * Reduced damage compared to iron broadhead, same weight, with on_hit rider effects.
- */
-
-/obj/item/ammo_casing/caseless/rogue/arrow/elemental
-	name = "elemental arrow"
-	desc = "An iron broadhead arrow coated with an alchemical tincture."
-	caliber = "arrow"
-	antibeast_factor = ANTIBEAST_DEFAULT
-	ammo_weight = 1
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
 
 /obj/projectile/bullet/arrow/elemental
 	name = "elemental arrow"
@@ -261,13 +309,6 @@
 	min_range = MIN_ARROW_RANGE
 	max_range = MAX_ARROW_RANGE
 	dam_falloff_factor = DAM_FALLOFF_ARROW
-
-// --- FIRE ---
-/obj/item/ammo_casing/caseless/rogue/arrow/elemental/fire
-	name = "fire arrow"
-	desc = "An iron broadhead drenched in a flammable tincture. It smolders faintly."
-	projectile_type = /obj/projectile/bullet/arrow/elemental/fire
-	icon_state = "arrow_pyro"
 
 /obj/projectile/bullet/arrow/elemental/fire
 	name = "fire arrow"
@@ -287,34 +328,6 @@
 	var/mob/living/M = target
 	apply_scorch_stack(M, 3, def_zone)
 
-// --- FROST --- (Pending PR #6406 frost stack system - should apply 2 frost stacks)
-/*
-/obj/item/ammo_casing/caseless/rogue/arrow/elemental/frost
-	name = "frost arrow"
-	desc = "An iron broadhead coated in a chilling solution. Rime clings to the shaft."
-	projectile_type = /obj/projectile/bullet/arrow/elemental/frost
-	icon_state = "arrow_frost"
-
-/obj/projectile/bullet/arrow/elemental/frost
-	name = "frost arrow"
-	icon_state = "arrowfrost_proj"
-
-/obj/projectile/bullet/arrow/elemental/frost/on_hit(atom/target)
-	..()
-	if(!ismob(target))
-		return
-	var/mob/living/M = target
-	// TODO: Replace with frost stack system from PR #6406
-	// M.adjust_frost_stacks(2)
-	to_chat(M, span_danger("A biting cold seeps into my flesh!"))
-*/
-
-/obj/item/ammo_casing/caseless/rogue/arrow/elemental/thunder
-	name = "thunder arrow"
-	desc = "An iron broadhead laced with a crackling runic solution. The arrowhead thrums with violent energy. Briefly staggers the target on impact."
-	projectile_type = /obj/projectile/bullet/arrow/elemental/thunder
-	icon_state = "arrow_thunder"
-
 /obj/projectile/bullet/arrow/elemental/thunder
 	name = "thunder arrow"
 	damage = 30
@@ -332,13 +345,18 @@
 	M.apply_slowdown(1 SECONDS)
 	to_chat(M, span_danger("Arcyne thunder sears through my body!"))
 
-// --- KINETIC --- (Arcyne sprite)
-// Deals 35 brute damage and knocks the target back.
-/obj/item/ammo_casing/caseless/rogue/arrow/elemental/kinetic
-	name = "kinetic arrow"
-	desc = "An iron broadhead infused with a volatile kinetic solution. The air around it warps faintly."
-	projectile_type = /obj/projectile/bullet/arrow/elemental/kinetic
-	icon_state = "arrow_kinetic"
+/obj/projectile/bullet/arrow/elemental/frost
+	name = "frost arrow"
+	icon_state = "arrowfrost_proj"
+
+/obj/projectile/bullet/arrow/elemental/frost/on_hit(atom/target)
+	..()
+	if(!ismob(target))
+		return
+	var/mob/living/M = target
+	// TODO: Replace with frost stack system from PR #6406
+	// M.adjust_frost_stacks(2)
+	to_chat(M, span_danger("A biting cold seeps into my flesh!"))
 
 /obj/projectile/bullet/arrow/elemental/kinetic
 	name = "kinetic arrow"
@@ -355,14 +373,6 @@
 	M.safe_throw_at(throw_target, 2, 1)
 	to_chat(M, span_danger("A kinetic blast sends me flying!"))
 
-/obj/item/ammo_casing/caseless/rogue/arrow/elemental/splinter
-	name = "splinter arrow"
-	desc = "An iron broadhead coated in a gold-tinted tincture that causes the head to fragment into shards on release. Its fletching has been removed to save on feather."
-	projectile_type = /obj/projectile/bullet/arrow/elemental/splinter
-	icon_state = "arrow_splinter"
-	pellets = 3
-	variance = 25
-
 /obj/projectile/bullet/arrow/elemental/splinter
 	name = "splinter arrow"
 	damage = 25
@@ -370,16 +380,6 @@
 	embedchance = 40
 	min_range = MIN_SPLINTER_RANGE
 	max_range = MAX_SPLINTER_RANGE
-
-
-/obj/item/ammo_casing/caseless/rogue/arrow/water
-	name = "water arrow"
-	desc = "An arrow with its tip containing a glass ampule filled with water. It will shatter on impact, useful for taking out pesky lights."
-	projectile_type = /obj/projectile/bullet/arrow/water
-	possible_item_intents = list(/datum/intent/mace/strike)
-	caliber = "arrow"
-	icon_state = "arrow_water"
-	force = 0
 
 /obj/projectile/bullet/arrow/water
 	name = "water arrow"
@@ -404,25 +404,6 @@
 	for(var/obj/O in T)
 		O.extinguish()
 
-/obj/projectile/bullet/reusable/arrow/poison/stone
-	name = "stone arrow"
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/stone
-
-/obj/item/ammo_casing/caseless/rogue/arrow/blacksteel
-	name = "blacksteel arrow"
-	icon_state = "blacksteelarrow"
-	desc = "A magnificent arrow of blacksteel. It shreds flesh, pierces armor, and \
-	always lands where one aims; perfect, yet marred by a prohibitively high cost."
-	projectile_type = /obj/projectile/bullet/reusable/arrow/blacksteel
-
-/obj/projectile/bullet/reusable/arrow/blacksteel
-	name = "blacksteel arrow"
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/blacksteel
-	damage = 50
-	armor_penetration = PEN_HEAVY
-	icon_state = "blacksteelarrow_proj"
-	embedchance = 80
-
 /obj/projectile/bullet/reusable/arrow/iron/paint
 	name = "painted arrow"
 	ammo_type = null
@@ -434,34 +415,76 @@
 	var/primed = FALSE
 	embedchance = 0
 
-/obj/item/ammo_casing/caseless/rogue/arrow/iron/paint
-	name = "painted arrow"
-	icon_state = "paint_arrow"
-	desc = "A painted arrow, it almost doesn't seem real, if not for the fact it reflects with iridescent light."
-	projectile_type = /obj/projectile/bullet/reusable/arrow/iron/paint
-	item_flags = DROPDEL
-
-/obj/projectile/bullet/reusable/arrow/iron/paint/on_hit(atom/target, blocked = 0, piercing_hit = FALSE)
+/obj/projectile/bullet/reusable/arrow/iron/paint/shard/on_hit(atom/target, blocked = 0, piercing_hit = FALSE)
 	// If not primed, or if it didn't hit a living mob, act like a standard arrow
 	if(!primed || !isliving(target))
 		return ..()
 
 	var/mob/living/living_target = target
 	var/mob/living/caster = firer
-	var/is_mindless = FALSE
 
-	if(istype(living_target, /mob/living/simple_animal) || !living_target.mind)
-		is_mindless = TRUE
-
-	if(is_mindless)
-		living_target.visible_message(span_purple("The umbral paint on \the [src] violently implodes against [living_target]!"))
-		living_target.adjustBruteLoss(60)
-	else
-		if(caster)
-			to_chat(caster, span_notice("My strike doesn't harm [living_target] much, but it does make them ooze beneficial ink."))
-		living_target.adjustBruteLoss(10)
+	living_target.adjustBruteLoss(10)
 	living_target.apply_status_effect(/datum/status_effect/debuff/ink_leak, caster)
 	return ..()
+
+/obj/projectile/bullet/reusable/arrow/iron/paint/coat
+	name = "shielding paint"
+	nodamage = TRUE
+	embedchance = 0
+
+/obj/projectile/bullet/reusable/arrow/iron/paint/coat/on_hit(atom/target, blocked = 0, piercing_hit = FALSE)
+	var/mob/living/carbon/human/H = target
+	// If not primed, or if it didn't hit a living mob, or they have skin armor/ward already, act like a standard arrow
+	if(!primed || !ishuman(target) || H.skin_armor)
+		return ..()
+
+	var/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/paint/ward = new /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/paint(H)
+	H.skin_armor = ward
+	ward.setup_ward(H)
+	ward.set_duration(15 SECONDS) // shouldn't be impossible to wait out but mostly you just want to whack them
+
+	H.visible_message(span_notice("[H] is coated in protective - but fragile - ink!"))
+
+/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/paint/obj_break(damage_flag)
+	if(obj_broken)
+		return
+	obj_broken = TRUE
+	if(ward_owner)
+		ward_owner.visible_message(span_yellow("<i>[ward_owner]'s painted coating fades away!</i>"))
+	if(break_sound)
+		playsound(get_turf(src), break_sound, 120, TRUE)
+	addtimer(CALLBACK(src, PROC_REF(shatter_delete)), 0)
+
+/obj/projectile/bullet/reusable/arrow/iron/paint/grasp
+	name = "abyssal tendril"
+	nodamage = TRUE
+	embedchance = 0
+
+/obj/projectile/bullet/reusable/arrow/iron/paint/grasp/on_hit(atom/target, blocked = 0, piercing_hit = FALSE)
+	// If not primed, or if it didn't hit a living mob, or they don't have paint affinity, act like a standard arrow
+	if(!primed || !isliving(target) || !HAS_TRAIT(target, TRAIT_INK_AFFINITY))
+		return ..()
+
+	var/mob/living/living_target = target
+	var/mob/living/caster = firer
+
+	var/target_turf = get_step(caster, get_dir(caster, target))
+	if(!istype(target_turf, /turf/open) || living_target.can_zFall(target_turf))
+		target_turf = get_turf(caster) // fallback: don't put people in walls, or throw them off cliffs
+		living_target.set_resting(TRUE, TRUE)
+	playsound(get_turf(living_target), 'sound/foley/footsteps/FTWAT_1.ogg', 100)
+	playsound(target_turf, 'sound/foley/footsteps/FTWAT_1.ogg', 100)
+	living_target.visible_message(span_warning("[living_target] is pulled to [caster] by a shimmering tendril!"), span_warning("I'm grabbed by a shimmering tendril!")) // do this before move so the yanking isn't silent for those near the original location. also out the caster in case they're trying to be sneaky about this
+	living_target.forceMove(target_turf)
+	return ..()
+
+/obj/projectile/bullet/reusable/arrow/blacksteel
+	name = "blacksteel arrow"
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/blacksteel
+	damage = 50
+	armor_penetration = PEN_HEAVY
+	icon_state = "blacksteelarrow_proj"
+	embedchance = 80
 
 #undef MIN_ARROW_RANGE
 #undef MAX_ARROW_RANGE

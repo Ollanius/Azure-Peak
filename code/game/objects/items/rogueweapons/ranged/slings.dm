@@ -1,80 +1,3 @@
-//intents
-
-/proc/sling_draw_sound(chargetime)
-	switch(chargetime)
-		if(0 to 11)
-			return 'sound/combat/Ranged/sling-draw-01.ogg'
-		else
-			return 'sound/combat/Ranged/sling-draw-01-14ds.ogg'
-
-/datum/intent/swing/sling
-	chargetime = 1 //used for edge cases only, the sling's get_draw_time() handles the actual number
-	chargedrain = SLING_CHARGEDRAIN
-	charging_slowdown = 3
-	needs_loaded_launcher = TRUE
-
-/datum/intent/swing/sling/can_charge(atom/clicked_object)
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-	if(needs_loaded_launcher && !launcher_is_loaded())
-		to_chat(mastermob, span_warning("I have nothing loaded!"))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/swing/sling/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] swings [masteritem]!"))
-	playsound(mastermob, sling_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
-
-/datum/intent/swing/sling/get_chargetime() //swing length lives on the sling itself so players and NPCs share one curve. damage is in /obj/item/gun/ballistic/revolver/grenadelauncher/sling/process_fire
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/sling/sling = masteritem
-		if(istype(sling))
-			var/newtime = sling.get_draw_time(mastermob, FALSE)
-			if(newtime)
-				return newtime
-	return chargetime //failsafe default value should the above conditions not be met
-
-/datum/intent/arc/sling
-	chargetime = 1
-	chargedrain = SLING_CHARGEDRAIN
-	charging_slowdown = 3
-	ready_sound = 'sound/foley/slingload.ogg'
-
-/datum/intent/arc/sling/can_charge(atom/clicked_object)
-	if(istype(clicked_object, /obj/item/quiver) && istype(mastermob?.get_active_held_item(), /obj/item/gun/ballistic))
-		return FALSE
-	if(needs_loaded_launcher && !launcher_is_loaded())
-		to_chat(mastermob, span_warning("I have nothing loaded!"))
-		return FALSE
-
-	return TRUE
-
-/datum/intent/arc/sling/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] swings [masteritem] in an arc!"))
-	playsound(mastermob, sling_draw_sound(get_chargetime()), 100, FALSE, channel = CHANNEL_WEAPON_DRAW)
-
-/datum/intent/arc/sling/get_chargetime() //same curve as swing but slower, for throwing through teammates
-	if(mastermob && chargetime)
-		var/obj/item/gun/ballistic/revolver/grenadelauncher/sling/sling = masteritem
-		if(istype(sling))
-			var/newtime = sling.get_draw_time(mastermob, TRUE)
-			if(newtime)
-				return newtime
-	return chargetime //failsafe default value should the above conditions not be met
-
-//objs
-
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling
 	name = "sling"
 	desc = "Twisted fibers manifest into a strung pouch capable of hurling stones afar."
@@ -110,6 +33,12 @@
 	uses_draw_curve = TRUE
 	var/atom/movable/temp_stone = null //stones are not ammo so they aren't acceptable by ballistics. this var will keep the stone temporarily stored
 	var/bonus_stone_force = 0 //above comment is relevant. a magical stone's bonus force is kept on the sling itself and changed accordingly
+
+/obj/item/ammo_box/magazine/internal/shot/sling
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet
+	caliber = "slingbullet"
+	max_ammo = 1
+	start_empty = TRUE
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/get_mechanics_examine(mob/user)
 	. = ..()
@@ -221,31 +150,18 @@
 	var/mob/M = loc
 	M.update_inv_hands()
 
-/obj/item/ammo_box/magazine/internal/shot/sling
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet
-	caliber = "slingbullet"
-	max_ammo = 1
-	start_empty = TRUE
-
 // RESKINS GO BELOW. THIS IS MOSTLY FOR FLAVOR/SOVL. P L E A S E DON'T MAKE THIS ANY DIFFERENT FROM YOUR NORMAL SLING, THANK YOU.
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood
+	name = "slingshot" // sling reskin that uses bow draw noise instead of swing overhead
+	desc = "A forked branch fitted with braided cords and a leather cup. Favored by farmhands and village youths alike, it casts stones by drawing the cords taut and releasing them with a sharp snap. Crude in appearance, yet surprisingly effective in practiced hands."
+	icon_state = "altsling"
+	item_state = "altsling"
+	possible_item_intents = list(/datum/intent/swing/sling/wood, /datum/intent/arc/sling/wood, INTENT_GENERIC)
+	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BELT | ITEM_SLOT_NECK | ITEM_SLOT_BACK
 
-/datum/intent/swing/sling/wood/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] draws [masteritem]!"))
-	playsound(mastermob, 'sound/combat/Ranged/bow-draw-01.ogg', 100, FALSE)
-
-/datum/intent/arc/sling/wood/prewarning()
-	if(!mastermob || mastermob.next_move > world.time)
-		return
-	if(last_prewarning_sound > world.time)
-		return
-	last_prewarning_sound = world.time + clickcd
-	mastermob.visible_message(span_warning("[mastermob] draws [masteritem] in an arc!"))
-	playsound(mastermob, 'sound/combat/Ranged/bow-draw-01.ogg', 100, FALSE)
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/bog/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("This sling uses a forked frame instead of overhead rotation, allowing stones to be launched by drawing the cords back and releasing. This is just fluff, it behaves exactly as a sling should.")
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood/update_icon()
 	. = ..()
@@ -263,19 +179,7 @@
 	var/mob/M = loc
 	M.update_inv_hands()
 
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood // sling reskin that uses bow draw noise instead of swing overhead
-	name = "slingshot"
-	desc = "A forked branch fitted with braided cords and a leather cup. Favored by farmhands and village youths alike, it casts stones by drawing the cords taut and releasing them with a sharp snap. Crude in appearance, yet surprisingly effective in practiced hands."
-	icon_state = "altsling"
-	item_state = "altsling"
-	possible_item_intents = list(/datum/intent/swing/sling/wood, /datum/intent/arc/sling/wood, INTENT_GENERIC)
-	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BELT | ITEM_SLOT_NECK | ITEM_SLOT_BACK
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/bog/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("This sling uses a forked frame instead of overhead rotation, allowing stones to be launched by drawing the cords back and releasing. This is just fluff, it behaves exactly as a sling should.")
-
-/obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood/bog // aura farming
-	name = "bogbark slingshot"
+/obj/item/gun/ballistic/revolver/grenadelauncher/sling/wood/bog
+	name = "bogbark slingshot" // aura farming
 	desc = "A slingshot carved from bogbark wood, its dark frame warped by years spent drinking from the Terrorbog's foul waters. Old dents, scrapes, and dark stains mark its limbs. The weapon is said to have felled more than a few trolls before being recovered from the pulverized remains of a Levy deep within the mire. Whether the stories are true or not, the wood feels unnaturally sturdy in the hand."
 	aura_color = "#00ff00"

@@ -7,15 +7,11 @@
 #define SLING_AIM	-10
 #define HEAVY_AIM	-25
 
-// Slings - 1x Charge Time, 2x ammo capacity in pouch
-// Never penetrate armor, it is meant to win by attrition, so it starts off with
-// High base damage vs bow, as their damage type is damage reduced aggressively.
-
-//sling bullets
+//Bullets. These are loaded into a Sling, or something more nefarious.
 /obj/item/ammo_casing/caseless/rogue/sling_bullet //parent of sling ammo and the temporary sling bullet for stones. shouldn't ever be seen
-	name = "soaring stone"
-	desc = "You shouldn't be seeing this."
-	projectile_type = /obj/projectile/bullet/sling_bullet
+	name = "soaring stone" // Slings - 1x Charge Time, 2x ammo capacity in pouch
+	desc = "You shouldn't be seeing this." // Never penetrate armor, it is meant to win by attrition, so it starts off with
+	projectile_type = /obj/projectile/bullet/sling_bullet // High base damage vs bow, as their damage type is damage reduced aggressively.
 	caliber = "slingbullet"
 	icon = 'icons/roguetown/weapons/ranged/sling_mob.dmi'
 	icon_state = "stone_sling_bullet"
@@ -135,6 +131,56 @@
 	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/iron
 	icon_state = "iron_sling_bullet"
 
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/scattershot
+	name = "steel scattershot" // Steel pellets that shatter on impact. Non-recoverable.
+	desc = "A cluster of steel pellets packed into a pouch. They scatter on release, shredding anything nearby - but they won't fly far."
+	projectile_type = /obj/projectile/bullet/sling_bullet/scattershot
+	icon_state = "scattershot"
+	pellets = 3 // No minimum range, extra ricochets, but short max range. Better DPS if all pellets land.
+	variance = 30
+
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/bs_scattershot
+	name = "blacksteel scattershot"
+	desc = "An elegant cluster of blacksteel pellets packed into a pouch. They scatter on release, destroying anything nearby - but they won't fly far."
+	projectile_type = /obj/projectile/bullet/sling_bullet/bs_scattershot
+	icon_state = "bs_scattershot"
+	pellets = 5
+	variance = 30
+
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/blacksteel
+	name = "blacksteel sling bullet"
+	desc = "An elegant sphere of blacksteel. While much lighter than traditional sling bullets, this alloy's unusual properties means that it \
+	has an extraordinarily high chance to ricochet multiple times in sequence. Once it's reached terminal velocity, you might want to duck."
+	projectile_type = /obj/projectile/bullet/sling_bullet/blacksteel
+	icon_state = "bs_sling_bullet"
+
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet
+	name = "heavy sling bullet" // Big slow CC projectile. Staggers and slows on hit, takes 3 weight in the pouch.
+	desc = "A hefty stone polished and rounded to fit in a sling as a projectile, at the upper limit of how heavy a sling bullet can be. It won't fly fast or far, but the sheer mass can stagger a target and knock them back on impact."
+	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet
+	icon_state = "heavy_sling_bullet"
+	ammo_weight = 3
+	charge_time_mult = HEAVY_AMMO_CHARGE
+
+/obj/item/ammo_casing/caseless/rogue/sling_bullet/fire_pot
+	name = "fire pot" // Ceramic pot of alchemical fire. Ignites on impact.
+	desc = "A small ceramic pot filled with volatile alchemical fire. It shatters on impact, spreading flames."
+	projectile_type = /obj/projectile/bullet/sling_bullet/fire_pot
+	icon_state = "fire_pot"
+	ammo_weight = 3
+	charge_time_mult = HEAVY_AMMO_CHARGE
+
+/obj/item/ammo_casing/caseless/rogue/bullet
+	name = "lead sphere"
+	desc = "A small lead sphere. This should go well with gunpowder."
+	projectile_type = /obj/projectile/bullet/reusable/bullet
+	caliber = "musketball"
+	icon_state = "musketball"
+	dropshrink = 0.5
+	possible_item_intents = list(/datum/intent/use)
+	max_integrity = 0.1
+
+// Projectiles. These spawn when you fire a Bullet. Encompasses both PVE- and PVP-fired projectiles.
 /obj/projectile/bullet/sling_bullet // Supposed to be a version that breaks on impact. Might be unused?
 	name = "stone sling bullet"
 	desc = "If you're reading this: duck."
@@ -164,8 +210,8 @@
 	if(skill_multiplier && can_train_combat_skill(L, /datum/skill/combat/slings, SKILL_LEVEL_EXPERT))
 		L.mind.add_sleep_experience(/datum/skill/combat/slings, L.STAINT * skill_multiplier)
 
-/obj/projectile/bullet/reusable/sling_bullet //parent for proper reusable sling bullets
-	name = "metal sling bullet"
+/obj/projectile/bullet/reusable/sling_bullet
+	name = "metal sling bullet" //parent for proper reusable sling bullets
 	desc = "If you're reading this: duck."
 	damage = 40
 	damage_type = BRUTE
@@ -233,16 +279,6 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/sling_bullet/paalloy
 	icon_state = "ancientslingbullet_proj"
 
-// SCATTERSHOT - Steel pellets that shatter on impact. Non-recoverable.
-// No minimum range, extra ricochets, but short max range. Better DPS if all pellets land.
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/scattershot
-	name = "steel scattershot"
-	desc = "A cluster of steel pellets packed into a pouch. They scatter on release, shredding anything nearby - but they won't fly far."
-	projectile_type = /obj/projectile/bullet/sling_bullet/scattershot
-	icon_state = "scattershot"
-	pellets = 3
-	variance = 30
-
 /obj/projectile/bullet/sling_bullet/scattershot
 	name = "steel scattershot"
 	icon = 'icons/roguetown/weapons/ranged/sling_proj.dmi'
@@ -254,14 +290,6 @@
 	min_range = MIN_SCATTER_RANGE
 	max_range = 5
 	dam_falloff_factor = DAM_FALLOFF_BULLET
-
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/bs_scattershot
-	name = "blacksteel scattershot"
-	desc = "An elegant cluster of blacksteel pellets packed into a pouch. They scatter on release, destroying anything nearby - but they won't fly far."
-	projectile_type = /obj/projectile/bullet/sling_bullet/bs_scattershot
-	icon_state = "bs_scattershot"
-	pellets = 5
-	variance = 30
 
 /obj/projectile/bullet/sling_bullet/bs_scattershot
 	name = "blacksteel scattershot"
@@ -275,13 +303,6 @@
 	max_range = 5
 	dam_falloff_factor = DAM_FALLOFF_BULLET
 
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/blacksteel
-	name = "blacksteel sling bullet"
-	desc = "An elegant sphere of blacksteel. While much lighter than traditional sling bullets, this alloy's unusual properties means that it \
-	has an extraordinarily high chance to ricochet multiple times in sequence. Once it's reached terminal velocity, you might want to duck."
-	projectile_type = /obj/projectile/bullet/sling_bullet/blacksteel
-	icon_state = "bs_sling_bullet"
-
 /obj/projectile/bullet/sling_bullet/blacksteel
 	name = "blacksteel sling bullet"
 	icon = 'icons/roguetown/weapons/ranged/sling_proj.dmi'
@@ -292,15 +313,6 @@
 	ricochet_chance = 100
 	ricochet_decay_damage = 0
 	ricochet_decay_chance = 0
-
-// HEAVY SLING BULLET - Big slow CC projectile. Staggers and slows on hit, takes 3 weight in the pouch.
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/heavy_sling_bullet
-	name = "heavy sling bullet"
-	desc = "A hefty stone polished and rounded to fit in a sling as a projectile, at the upper limit of how heavy a sling bullet can be. It won't fly fast or far, but the sheer mass can stagger a target and knock them back on impact."
-	projectile_type = /obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet
-	icon_state = "heavy_sling_bullet"
-	ammo_weight = 3
-	charge_time_mult = HEAVY_AMMO_CHARGE
 
 /obj/projectile/bullet/reusable/sling_bullet/heavy_sling_bullet
 	name = "heavy sling bullet"
@@ -323,15 +335,6 @@
 	var/throw_dir = get_dir(src, target)
 	var/atom/throw_target = get_edge_target_turf(M, throw_dir)
 	M.safe_throw_at(throw_target, 2, 1)
-
-// FIRE POT - Ceramic pot of alchemical fire. Ignites on impact.
-/obj/item/ammo_casing/caseless/rogue/sling_bullet/fire_pot
-	name = "fire pot"
-	desc = "A small ceramic pot filled with volatile alchemical fire. It shatters on impact, spreading flames."
-	projectile_type = /obj/projectile/bullet/sling_bullet/fire_pot
-	icon_state = "fire_pot"
-	ammo_weight = 3
-	charge_time_mult = HEAVY_AMMO_CHARGE
 
 /obj/projectile/bullet/sling_bullet/fire_pot
 	name = "fire pot"
@@ -356,7 +359,6 @@
 		var/mob/living/M = target
 		apply_scorch_stack(M, 2, def_zone)
 
-// GUNPOWDER AMMO
 /obj/projectile/bullet/reusable/bullet
 	name = "lead ball"
 	damage = 30
@@ -371,18 +373,7 @@
 	armor_penetration = PEN_NONE
 	speed = 0.1
 
-/obj/item/ammo_casing/caseless/rogue/bullet
-	name = "lead sphere"
-	desc = "A small lead sphere. This should go well with gunpowder."
-	projectile_type = /obj/projectile/bullet/reusable/bullet
-	caliber = "musketball"
-	icon_state = "musketball"
-	dropshrink = 0.5
-	possible_item_intents = list(/datum/intent/use)
-	max_integrity = 0.1
-
-
-//mob projectiles
+// Mob-specific Projectiles. These are fired by mobs, not people.
 /obj/projectile/bullet/reusable/arrow/ancient
 	damage = 10
 	armor_penetration = PEN_LIGHT
@@ -390,9 +381,8 @@
 	embedchance = 100
 	speed = 2 // I guess slower to be slightly more forgiving to players since they're otherwise aimbots
 
-//deep one thrown stone
 /obj/projectile/bullet/reusable/deepone
-	name = "stone"
+	name = "stone" // Fired by Deep One NPCs.
 	damage = 25
 	damage_type = BRUTE
 	armor_penetration = PEN_NONE
@@ -406,9 +396,8 @@
 	flag = "blunt"
 	speed = 10
 
-//Spider projectiles
 /obj/projectile/bullet/spider
-	name = "web glob"
+	name = "web glob" // Fired by Spider NPCs.
 	damage = 10
 	damage_type = BRUTE
 	icon = 'modular/Mapping/icons/webbing.dmi'
@@ -416,21 +405,19 @@
 	range = 15
 	hitsound = 'sound/combat/hits/hi_arrow2.ogg'
 	embedchance = 0
-	//Will not cause wounds.
 	woundclass = null
 	flag = "piercing"
 	speed = 2 // I guess slower to be slightly more forgiving to players since they're otherwise aimbots
 
 /obj/projectile/bullet/spider_shroom
-	name = "web glob"
+	name = "web glob" // Fired by Shroomspider NPCs.
 	damage = 10
 	damage_type = BRUTE
 	icon = 'modular/Mapping/icons/webbing.dmi'
 	icon_state = "webglob"
 	range = 15
 	hitsound = 'sound/combat/hits/hi_arrow2.ogg'
-	embedchance = 0
-	//Will not cause wounds.
+	embedchance = 0 	//Will not cause wounds.
 	woundclass = null
 	flag = "piercing"
 	speed = 2
@@ -465,9 +452,8 @@
 	if(!(web in T.contents))
 		new /obj/structure/spider/stickyweb/mirespider(T)
 
-//Mirespider webs are thinner and will not stop projectiles or obstruct movement as often.
 /obj/structure/spider/stickyweb/mirespider
-	opacity = 0
+	opacity = 0 //Mirespider webs are thinner and will not stop projectiles or obstruct movement as often.
 	pass_flags = LETPASSTHROW
 	debris = null
 
