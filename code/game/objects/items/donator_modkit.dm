@@ -1,5 +1,10 @@
 //Handles donator modkit code - basically akin to old Citadel/F13 modkit donator system.
 //Tl;dr - Click the assigned modkit to the object type's parent, it'll change it into the child. Modkits, aka enchanting kits, are what you get.
+
+// Important note; if a kit has multiple items it can transform, sort the list from the highest pathed items (ala 'sword/long/exe/cloth') to the lowest (ala 'sword/long'.)
+// Thanks to Eiren for finding this out. Doing this should prevent issues where certain items won't trigger the elixir, or cause the elixir to transform it into something else entirely.
+// Additionally, make sure to use '/rogueweapon/example' instead of just '/rogueweapon' if the modkit itself is '/weapon'-pathed.
+
 /obj/item/enchantingkit
 	name = "morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item."
