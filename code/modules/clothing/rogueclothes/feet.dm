@@ -1,3 +1,5 @@
+//gfdrsagfdersafgdesagferdagfdsa
+
 /obj/item/clothing/shoes/roguetown
 	name = "shoes"
 	icon = 'icons/roguetown/clothing/feet.dmi'
