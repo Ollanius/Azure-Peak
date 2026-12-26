@@ -1,3 +1,5 @@
+//this feelijng.. so be it.. !
+
 /obj/item/clothing/head/roguetown/helmet/heavy
 	name = "barbute"
 	desc = "A simple helmet with a visor in the shape of a Y."
