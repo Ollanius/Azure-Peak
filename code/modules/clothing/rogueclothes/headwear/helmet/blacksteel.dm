@@ -1,4 +1,5 @@
 
+//
 /obj/item/clothing/head/roguetown/helmet/blacksteel/modern
 	name = "blacksteel armet"
 	desc = "A magnificent greathelm of blacksteel, bearing the handiwork of Psydonia's finest blacksmiths. Beneath the \
