@@ -141,12 +141,7 @@
 
 /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/disciple //alternative repair option for sojourner.
 	name = "enduring skin"
-	desc = "It's far more than just an oath. \
-	</br>Aeon, Psydon, Syon. Entropy, Humenity, Divinity; a trinity known to all, yet forgotten to tyme. \
-	</br>A corpse. I am living on a fucking corpse. He is the world, and the world is rotting away. \
-	</br>To give into despair and hopelessness, however, is to rob all meaning from His sacrifice. \
-	</br>Heaven's gate closed to us long ago, yet His children persist; as as long as they do, so must I. \
-	</br>Happiness must be fought for."
+	desc = "It's far more than just an oath."
 	repair_fraction = 0.35 //Single layer, so back to default rate.
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER //a heavy gambeson.
 
@@ -326,21 +321,11 @@
 
 /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/chest/monke
 	name = "trained chest"
-	desc = "They say I've taken the first step on a path older than memory.\
-	</br>Aeon, Psydon, Syon… I don't fully understand what those names mean yet, but I repeat them as I was taught.\
-	</br>The world is said to be held together by His sacrifice. I can't imagine something like that, but the Disciples say it is true.\
-	</br>I came here because I wanted purpose, something solid to believe in.\
-	</br>They tell me doubt is natural, and that understanding comes with time.\
-	</br>For now, I will listen, learn, and try to live in a way that does not waste what was given to us."
+	desc = "They say I've taken the first step on a path older than memory."
 
 /obj/item/clothing/suit/roguetown/armor/manual/tool/needle/chest/disciple
 	name = "enduring chest"
-	desc = "It's far more than just an oath. \
-	</br>Aeon, Psydon, Syon. Entropy, Humenity, Divinity; a trinity known to all, yet forgotten to tyme. \
-	</br>A corpse. I am living on a fucking corpse. He is the world, and the world is rotting away. \
-	</br>To give into despair and hopelessness, however, is to rob all meaning from His sacrifice. \
-	</br>Heaven's gate closed to us long ago, yet His children persist; as as long as they do, so must I. \
-	</br>Happiness must be fought for."
+	desc = "It's far more than just an oath."
 
 /*
  * EMOTE ARMOUR

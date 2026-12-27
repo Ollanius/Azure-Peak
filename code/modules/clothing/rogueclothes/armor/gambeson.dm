@@ -4,7 +4,7 @@
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
 	name = "gambeson"
 	desc = "A thick jacket of cloth, and the finest compatriot to alloyed chestpieces. In tymes of peace, the humble gambeson wards off a blizzard's chill - and in tymes of peril, it rebukes the crippling blows of bludgeons-and-bows alike."
-	icon_state = "gambeson"
+	icon_state = "gambeson_grey"
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 	armor = ARMOR_PADDED
 	blocksound = SOFTUNDERHIT
@@ -33,7 +33,7 @@
 		return
 	if(shifted)
 		if(alert(user, "Would you like to wear your gambeson normally? This restores the new greyscaled style.",, "Yes", "No") != "No")
-			icon_state = "gambeson"
+			icon_state = "gambeson_grey"
 			color = "#976E6B"
 			update_icon()
 			shifted = FALSE
@@ -45,7 +45,7 @@
 			return
 	else
 		if(alert(user, "Would you like to wear your gambeson traditionally? This restores the original coloration.",, "Yes", "No") != "No")
-			icon_state = "gambesonold"
+			icon_state = "gambeson"
 			color = null
 			update_icon()
 			shifted = TRUE
@@ -118,7 +118,7 @@
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	name = "padded gambeson"
 	desc = "A heavyweight jacket, further tightened with dorpel-styled stitchwork. On its own, it is a masterwork that can reduce a crushing blow into a slight tickle; beneath an alloyed chestplate, it can ward off anything short of a greater fireball."
-	icon_state = "gambesonp"
+	icon_state = "gambesonp_grey"
 	armor = ARMOR_PADDED
 	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER
 	color = "#976E6B"
@@ -137,7 +137,7 @@
 		return
 	if(shifted)
 		if(alert(user, "Would you like to wear your padded gambeson normally? -Restores greyscaling, new style.",, "Yes", "No") != "No")
-			icon_state = "gambesonp"
+			icon_state = "gambesonp_grey"
 			color = "#976E6B"
 			update_icon()
 			shifted = FALSE
@@ -149,7 +149,7 @@
 			return
 	else
 		if(alert(user, "Would you like to wear your padded gambeson traditionally? -Removes Greyscaling, old style.",, "Yes", "No") != "No")
-			icon_state = "gambesonpold"
+			icon_state = "gambesonp"
 			color = null
 			update_icon()
 			shifted = TRUE

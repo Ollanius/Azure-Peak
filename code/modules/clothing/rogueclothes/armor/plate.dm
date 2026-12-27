@@ -1073,9 +1073,6 @@
 	to roam in the downpour. </br>At least, that's what the Holy See would probably say. What would <i>they</i> know about fashion, however?"
 	icon_state = "ordinatorplatecoat"
 	item_state = "ordinatorplatecoat"
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
 	equip_delay_self = 8 SECONDS
 	armor_class = ARMOR_CLASS_HEAVY
 	armor = ARMOR_PLATE

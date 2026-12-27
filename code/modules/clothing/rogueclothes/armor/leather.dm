@@ -362,11 +362,10 @@
 	allowed_sex = list(MALE, FEMALE)
 	allowed_race = NON_DWARVEN_RACE_TYPES
 
-
 /obj/item/clothing/suit/roguetown/armor/leather/vest/hand
 	name = "hand's vest"
 	desc = "A soft vest of finest fabric."
-	icon_state = "handcoat"
+	icon_state = "handvest"
 	color = null
 	allowed_sex = list(MALE, FEMALE)
 	allowed_race = NON_DWARVEN_RACE_TYPES
