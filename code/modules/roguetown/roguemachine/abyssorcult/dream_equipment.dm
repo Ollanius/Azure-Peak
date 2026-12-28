@@ -6,7 +6,7 @@
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles rainfall."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
-	icon_state = "rain"
+	icon_state = "raincloak"
 	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
 	boobed = TRUE
@@ -22,7 +22,7 @@
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles the waves of the great blue."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
-	icon_state = "sea"
+	icon_state = "seacloak"
 	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
 	boobed = TRUE
